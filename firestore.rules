@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'brandName', 'publishingMode', 'downloadQuality', 'timezone', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'brandName', 'publishingMode', 'downloadQuality', 'timezone', 'theme', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
+        && data.publishingMode in ['automatic', 'manual']
+        && data.downloadQuality in ['2160p', '1440p', '1080p']
+        && data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64
+        && (!('theme' in data) || data.theme in ['light', 'dark'])
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAccount(data, userId) {
+      return data.keys().hasAll(['ownerId', 'platform', 'accountName', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'platform', 'accountName', 'handle', 'status', 'permissionsStatus', 'draftOnlyFallback', 'lastSyncedAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.platform in ['youtube', 'tiktok', 'instagram', 'facebook', 'pinterest']
+        && data.accountName is string && data.accountName.size() >= 1 && data.accountName.size() <= 120
+        && (!('handle' in data) || (data.handle is string && data.handle.size() <= 80))
+        && data.status in ['connected', 'disconnected', 'expired']
+        && (!('permissionsStatus' in data) || (data.permissionsStatus is string && data.permissionsStatus.size() <= 120))
+        && (!('draftOnlyFallback' in data) || data.draftOnlyFallback is bool)
+        && (!('lastSyncedAt' in data) || data.lastSyncedAt is string)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidVideo(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'resolution', 'requestedQuality', 'downloadStatus', 'approvalStatus', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'niche', 'resolution', 'requestedQuality', 'downloadStatus', 'approvalStatus', 'watermarkApplied', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && (!('niche' in data) || (data.niche is string && data.niche.size() <= 60))
+        && data.resolution in ['2160p', '1440p', '1080p', '720p']
+        && data.requestedQuality in ['2160p', '1440p', '1080p']
+        && data.downloadStatus in ['queued', 'downloading', 'completed', 'fallback', 'failed']
+        && data.approvalStatus in ['pending', 'approved', 'rejected', 'published']
+        && (!('watermarkApplied' in data) || data.watermarkApplied is bool)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidJob(data, userId) {
+      return data.keys().hasAll(['ownerId', 'idempotencyKey', 'videoId', 'platform', 'mode', 'status', 'attempts', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'idempotencyKey', 'videoId', 'videoTitle', 'platform', 'mode', 'status', 'attempts', 'scheduledFor', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && isValidId(data.idempotencyKey)
+        && isValidId(data.videoId)
+        && (!('videoTitle' in data) || (data.videoTitle is string && data.videoTitle.size() <= 160))
+        && data.platform in ['youtube', 'tiktok', 'instagram', 'facebook', 'pinterest']
+        && data.mode in ['direct', 'draft', 'manual']
+        && data.status in ['awaiting_approval', 'queued', 'uploading', 'retry_scheduled', 'draft_saved', 'published', 'failed']
+        && data.attempts is int && data.attempts >= 0 && data.attempts <= 20
+        && (!('scheduledFor' in data) || (data.scheduledFor is string && data.scheduledFor.size() <= 64))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSchedule(data, userId) {
+      return data.keys().hasAll(['ownerId', 'videosPerDay', 'timezone', 'dailyLimit', 'weeklyLimit', 'duplicateGuard', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'videosPerDay', 'timezone', 'dailyLimit', 'weeklyLimit', 'duplicateGuard', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.videosPerDay is int && data.videosPerDay >= 1 && data.videosPerDay <= 50
+        && data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64
+        && data.dailyLimit is int && data.dailyLimit >= 1 && data.dailyLimit <= 100
+        && data.weeklyLimit is int && data.weeklyLimit >= 1 && data.weeklyLimit <= 500
+        && data.duplicateGuard is bool
+        && data.updatedAt == request.time;
+    }
+
+    // Connection test doc read only
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Per-user workspace settings (strict PII/owner isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId) && isVerifiedOwner(userId) && isValidProfile(incoming(), userId);
+      allow update: if isValidId(userId) && isVerifiedOwner(userId) && isValidProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['brandName', 'publishingMode', 'downloadQuality', 'timezone', 'theme', 'updatedAt']);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+    }
+
+    match /workspaces/{userId}/accounts/{accountId} {
+      allow get: if isValidId(userId) && isValidId(accountId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(accountId) && isVerifiedOwner(userId) && isValidAccount(incoming(), userId);
+      allow update: if isValidId(userId) && isValidId(accountId) && isVerifiedOwner(userId) && isValidAccount(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().platform == existing().platform
+        && incoming().diff(existing()).affectedKeys().hasOnly(['accountName', 'handle', 'status', 'permissionsStatus', 'draftOnlyFallback', 'lastSyncedAt', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(accountId) && isVerifiedOwner(userId);
+    }
+
+    match /workspaces/{userId}/videos/{videoId} {
+      allow get: if isValidId(userId) && isValidId(videoId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(videoId) && isVerifiedOwner(userId) && isValidVideo(incoming(), userId);
+      allow update: if isValidId(userId) && isValidId(videoId) && isVerifiedOwner(userId) && isValidVideo(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'niche', 'resolution', 'requestedQuality', 'downloadStatus', 'approvalStatus', 'watermarkApplied', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(videoId) && isVerifiedOwner(userId);
+    }
+
+    match /workspaces/{userId}/queue/{jobId} {
+      allow get: if isValidId(userId) && isValidId(jobId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(jobId) && isVerifiedOwner(userId) && isValidJob(incoming(), userId);
+      allow update: if isValidId(userId) && isValidId(jobId) && isVerifiedOwner(userId) && isValidJob(incoming(), userId)
+        && existing().status != 'published'
+        && incoming().ownerId == existing().ownerId
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().videoId == existing().videoId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'attempts', 'mode', 'scheduledFor', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(jobId) && isVerifiedOwner(userId) && existing().status != 'published';
+    }
+
+    match /workspaces/{userId}/schedules/{scheduleId} {
+      allow get: if isValidId(userId) && isValidId(scheduleId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(scheduleId) && isVerifiedOwner(userId) && isValidSchedule(incoming(), userId);
+      allow update: if isValidId(userId) && isValidId(scheduleId) && isVerifiedOwner(userId) && isValidSchedule(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['videosPerDay', 'timezone', 'dailyLimit', 'weeklyLimit', 'duplicateGuard', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(scheduleId) && isVerifiedOwner(userId);
+    }
+  }
+}

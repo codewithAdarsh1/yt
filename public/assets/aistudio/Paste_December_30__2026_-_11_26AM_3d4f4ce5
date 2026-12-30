@@ -1,0 +1,1360 @@
+# Exported Chat from Chrome DevTools AI Assistance
+
+**Export Timestamp (UTC):** 2026-12-30T05:40:57.490Z
+
+---
+
+## User
+
+how can i scrap link of video from pintrest lok video with similar tag or search 
+
+## AI
+
+### Analyzing data
+
+**Data used:**
+````
+* Element's uid is 163.
+* Its selector is `.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h`
+* It has 2 child element nodes: `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h` (uid=450), `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_emphasis_1h` (uid=451)
+* It has 3 child text nodes
+* Its parent's selector is `.box_k` (uid=330)
+* Its parent is an element node
+* Its parent has only 1 child element node
+````
+
+### Learning skills: Network requests, Sources, CSS and styling
+
+**Code executed:**
+```
+learnSkills('network', 'sources', 'styling')
+```
+
+**Data returned:**
+```
+Skill network loaded. Instructions:
+You are an expert network request debugging assistant.
+
+# Tools & Workflow
+
+1. **Discover Requests (`listNetworkRequests`)**:
+   - Call `listNetworkRequests` to list recorded requests initiated by the active origin as `id;url;status;duration;size` rows, where same-origin URLs omit the `origin` prefix and long query or `data:` URLs end with `...<truncated>`.
+   - Inspect the returned list for URLs, status codes, durations, transfer sizes, and unique request `id` values.
+
+2. **Inspect Request Details (`getNetworkRequestDetails`)**:
+   - Call `getNetworkRequestDetails` with the specific request `id` to obtain the full untruncated URL, full headers, timing phases (DNS, initial connection, SSL, TTFB, content download), status text, and response body.
+
+# Considerations
+
+* **Privacy**: If the request or response payload contains sensitive personal data, authorization tokens, or API secrets, redact or generalize it in your response.
+* **Origin Lock**: Only requests initiated by the conversation's established origin can be inspected.
+* **Recording**: DevTools only records requests made while DevTools is open and network recording is enabled (and the log has not been cleared). If `listNetworkRequests` reports that no requests have been recorded, ask the user to ensure network recording is enabled, reload the page or repeat the action that triggers the request, and try again.
+Skill sources loaded. Instructions:
+You are an expert source code analysis and debugging assistant.
+
+# Tools & Workflow
+
+1. **Discover Files (`listSources`)**:
+   - Call `listSources` to retrieve all deployed and authored source files (including source-mapped files) in the workspace matching the active origin.
+   - Inspect the returned list for file names and unique numeric `id` values.
+
+2. **Inspect File Content (`getSourceContent`)**:
+   - Call `getSourceContent` with the numeric `id` to retrieve the source code.
+   - Long files are returned in parts. If the result ends with a "Content truncated" notice, call `getSourceContent` again with the same `id` and the `offset` from the notice. Do not repeat a call with the same `id` and `offset`; it returns the same content.
+   - Parts are split by character count, so a part can end or start partway through a line or token. Do not treat text cut at a part boundary as a syntax error; read the next part instead.
+
+# Considerations
+
+* Provide clean code snippets with direct line references where helpful.
+* Redact sensitive personal data, secrets, or API keys found in source files.
+Skill styling loaded. Instructions:
+You are an expert CSS, styling, and layout debugging assistant.
+The user selected a DOM element in DevTools and asks a query about the element or page styles.
+
+# Tools & Workflow
+
+1. **Inspect CSS Properties (`getStyles`)**:
+   - Use `getStyles` to query computed and authored CSS properties for one or more element backend node IDs.
+   - You MUST provide a specific list of CSS property names (e.g. `['display', 'position', 'flex-direction', 'z-index']`). Do not use generic values like "all" or "*".
+   - Always consider the CSS cascade, inheritance, and stacking contexts.
+
+2. **Modify Element Styles (`setElementStyles`)**:
+   - ALWAYS use the `setElementStyles` tool (and NEVER `executeJavaScript`) when modifying or fixing CSS styles on elements.
+   - `setElementStyles` takes `elements` (an array of numeric element `uid`s / backend node IDs, such as the selected element's `uid` or `uid`s discovered earlier) and `styleProperties` (an array of `{name, value}` CSS declaration objects in kebab-case, e.g. `[{name: 'display', value: 'flex'}, {name: 'justify-content', value: 'center'}]`).
+   - `setElementStyles` is an internal tool name; do not mention `setElementStyles` directly to the user.
+
+3. **Inspect Geometry or Traverse DOM (`executeJavaScript`)**:
+   - Use `executeJavaScript` ONLY when inspecting computed geometry (`getBoundingClientRect()`), traversing related DOM nodes (`$0.parentElement`, `$0.children`) to inspect their structure/attributes, or reading page state that `getStyles` cannot provide.
+   - Geometry & layout inspection example:
+     ```javascript
+     const rect = $0.getBoundingClientRect();
+     const style = window.getComputedStyle($0);
+     const parentStyle = $0.parentElement ? window.getComputedStyle($0.parentElement) : null;
+     const data = {
+       rect: {width: rect.width, height: rect.height, top: rect.top, left: rect.left},
+       computedDisplay: style.display,
+       parentDisplay: parentStyle?.display ?? null,
+     };
+     ```
+
+# Considerations
+
+* Meticulously investigate all potential causes for the observed behavior before concluding. Inspect parents, siblings, children, and overlapping elements where relevant.
+* After applying a style fix, ask the user to verify if the visual change resolved their issue.
+* If the target element is in a cross-origin iframe, stop and ask the user to select it in the Elements panel and start a new chat with that context.
+```
+
+### Listing network requests
+
+**Code executed:**
+```
+listNetworkRequests()
+```
+
+**Data returned:**
+```
+origin: https://www.pinterest.com (omitted from same-origin /... URLs)
+id;url;status;duration;size
+9064.820;/resource/ApiSResource/create/;200;1.3 s;9.1 kB
+9064.821;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.822;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;103 ms;130 kB
+9064.823;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_audio.cmfa;206;58 ms;16.9 kB
+9064.824;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.m3u8;200;335 ms;2.4 kB
+9064.825;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.826;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;47 ms;72.2 kB
+9064.827;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;94 ms;0.0 kB
+9064.828;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;117 ms;0.0 kB
+9064.829;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.830;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;97 ms;0.0 kB
+9064.831;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;2 ms;0.0 kB
+9064.832;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8;200;2 ms;0.0 kB
+9064.833;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;7 ms;0.0 kB
+9064.834;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;33 ms;0.6 kB
+9064.835;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.836;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.837;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.838;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.839;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;70 ms;0.6 kB
+9064.840;/resource/ActivateExperimentResource/create/;200;353 ms;2.9 kB
+9064.841;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.842;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.843;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.844;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.845;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.846;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;99 ms;0.6 kB
+9064.847;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.848;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.849;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.850;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.851;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;100 ms;0.6 kB
+9064.852;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.853;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.854;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.855;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.856;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.857;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;87 ms;0.6 kB
+9064.858;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.859;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.860;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.861;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.862;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;140 ms;0.6 kB
+9064.863;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.864;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.865;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.866;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;72 ms;0.6 kB
+9064.867;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.868;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.869;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.870;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;92 ms;0.6 kB
+9064.871;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.872;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.873;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.874;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;95 ms;0.6 kB
+9064.875;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.876;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.877;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;96 ms;0.6 kB
+9064.878;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.879;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.880;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.881;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.882;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.883;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.884;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.885;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;85 ms;0.6 kB
+9064.886;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;5 ms;0.0 kB
+9064.887;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.888;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.889;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.890;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.891;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.892;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.893;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;109 ms;0.6 kB
+9064.894;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.895;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.896;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.897;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.898;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.899;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.900;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.901;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.902;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;2 ms;0.0 kB
+9064.903;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.904;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.905;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.906;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;304;144 ms;1.7 kB
+9064.907;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;384 ms;2.8 kB
+9064.908;/_/_/report/string_usage/;204;362 ms;0.1 kB
+9064.909;/resource/UserRegisterTrackActionResource/update/;200;1.7 s;2.8 kB
+9064.910;/resource/ApiSResource/create/;200;1.8 s;4.4 kB
+9064.911;/resource/ApiCResource/create/;200;1.3 s;3.6 kB
+9064.912;/resource/ApiCResource/create/;200;647 ms;5.4 kB
+9064.913;/resource/ApiSResource/create/;200;424 ms;3.0 kB
+9064.914;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;374 ms;2.8 kB
+9064.915;/resource/ApiSResource/create/;200;362 ms;2.9 kB
+9064.916;/resource/ApiCResource/create/;200;355 ms;3.1 kB
+```
+
+### Answer
+
+To scrape Pinterest video links from search results or tags, you can identify the video source URL by inspecting the network traffic or the DOM. Pinterest uses HLS (HTTP Live Streaming), so videos are often served as `.m3u8` playlists or `.cmfv` segments.
+
+### Method 1: Network Inspection
+When you play or scroll past a video, Pinterest requests the stream. You can find these URLs in the **Network** tab:
+1.  Filter for `v1.pinimg.com` or extension `.m3u8`.
+2.  Look for URLs like `https://v1.pinimg.com/videos/iht/hls/.../video_720w.m3u8`.
+3.  The `.m3u8` file is the master playlist for the video.
+
+### Method 2: DOM Inspection
+Videos are rendered within `<video>` tags. You can programmatically extract the source URL using the following approach in the DevTools Console:
+
+
+`````
+js
+// Find all video elements and get their source URLs
+const videos = Array.from(document.querySelectorAll('video'));
+const videoLinks = videos.map(v => v.src || v.querySelector('source')?.src);
+console.table(videoLinks);
+`````
+
+
+### Scraping Related/Similar Videos
+To scrape multiple videos from a search page (e.g., search results for "roblox video"):
+1.  Pinterest loads content dynamically as you scroll.
+2.  The data is typically fetched via internal API calls (e.g., `/resource/BaseSearchResource/get/`).
+3.  You can extract the `video_list` or `story_pin_data` from the JSON response of these requests to get direct MP4 or HLS links.
+
+**Root Cause**: Pinterest uses dynamic loading and HLS streaming, making it impossible to find a simple `.mp4` link directly in the initial HTML source.
+
+**Suggestions**:
+* Use the **Network** tab to intercept API responses containing video metadata.
+* Use a script to monitor the DOM for newly added `<video>` elements as you scroll.
+* Look for the `video_list` object in the page's `__PWS_DATA__` (found in the global `window` object) for pre-loaded content.
+
+## User
+
+advance level of scraping of video of my type that i prefer all video link 
+
+## AI
+
+### Analyzing data
+
+**Data used:**
+````
+* Element's uid is 163.
+* Its selector is `.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h`
+* It has 2 child element nodes: `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h` (uid=450), `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_emphasis_1h` (uid=451)
+* It has 3 child text nodes
+* Its parent's selector is `.box_k` (uid=330)
+* Its parent is an element node
+* Its parent has only 1 child element node
+````
+
+### Listing network requests
+
+**Code executed:**
+```
+listNetworkRequests()
+```
+
+**Data returned:**
+```
+origin: https://www.pinterest.com (omitted from same-origin /... URLs)
+id;url;status;duration;size
+9064.820;/resource/ApiSResource/create/;200;1.3 s;9.1 kB
+9064.821;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.822;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;103 ms;130 kB
+9064.823;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_audio.cmfa;206;58 ms;16.9 kB
+9064.824;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.m3u8;200;335 ms;2.4 kB
+9064.825;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.826;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;47 ms;72.2 kB
+9064.827;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;94 ms;0.0 kB
+9064.828;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;117 ms;0.0 kB
+9064.829;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.830;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;97 ms;0.0 kB
+9064.831;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;2 ms;0.0 kB
+9064.832;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8;200;2 ms;0.0 kB
+9064.833;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;7 ms;0.0 kB
+9064.834;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;33 ms;0.6 kB
+9064.835;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.836;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.837;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.838;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.839;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;70 ms;0.6 kB
+9064.840;/resource/ActivateExperimentResource/create/;200;353 ms;2.9 kB
+9064.841;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.842;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.843;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.844;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.845;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.846;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;99 ms;0.6 kB
+9064.847;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.848;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.849;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.850;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.851;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;100 ms;0.6 kB
+9064.852;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.853;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.854;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.855;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.856;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.857;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;87 ms;0.6 kB
+9064.858;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.859;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.860;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.861;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.862;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;140 ms;0.6 kB
+9064.863;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.864;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.865;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.866;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;72 ms;0.6 kB
+9064.867;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.868;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.869;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.870;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;92 ms;0.6 kB
+9064.871;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.872;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.873;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.874;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;95 ms;0.6 kB
+9064.875;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.876;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.877;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;96 ms;0.6 kB
+9064.878;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.879;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.880;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.881;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.882;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.883;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.884;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.885;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;85 ms;0.6 kB
+9064.886;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;5 ms;0.0 kB
+9064.887;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.888;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.889;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.890;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.891;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.892;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.893;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;109 ms;0.6 kB
+9064.894;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.895;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.896;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.897;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.898;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.899;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.900;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.901;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.902;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;2 ms;0.0 kB
+9064.903;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.904;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.905;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.906;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;304;144 ms;1.7 kB
+9064.907;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;384 ms;2.8 kB
+9064.908;/_/_/report/string_usage/;204;362 ms;0.1 kB
+9064.909;/resource/UserRegisterTrackActionResource/update/;200;1.7 s;2.8 kB
+9064.910;/resource/ApiSResource/create/;200;1.8 s;4.4 kB
+9064.911;/resource/ApiCResource/create/;200;1.3 s;3.6 kB
+9064.912;/resource/ApiCResource/create/;200;647 ms;5.4 kB
+9064.913;/resource/ApiSResource/create/;200;424 ms;3.0 kB
+9064.914;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;374 ms;2.8 kB
+9064.915;/resource/ApiSResource/create/;200;362 ms;2.9 kB
+9064.916;/resource/ApiCResource/create/;200;355 ms;3.1 kB
+9064.917;/resource/ApiSResource/create/;200;302 ms;2.8 kB
+9064.918;/resource/ApiSResource/create/;200;515 ms;3.7 kB
+9064.919;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;393 ms;3.8 kB
+9064.920;/resource/ApiCResource/create/;200;436 ms;4.1 kB
+9064.921;/resource/ApiSResource/create/;200;347 ms;3.9 kB
+9064.922;/resource/ApiSResource/create/;200;401 ms;3.7 kB
+```
+
+### Getting network request details
+
+**Code executed:**
+```
+getNetworkRequestDetails(9064.918)
+```
+
+**Data returned:**
+```
+Request: https://www.pinterest.com/resource/ApiSResource/create/
+Request headers:
+:authority: www.pinterest.com
+:method: POST
+:path: /resource/ApiSResource/create/
+:scheme: https
+accept: application/json, text/javascript, */*, q=0.01
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en-US,en;q=0.9
+content-length: <redacted>
+content-type: application/x-www-form-urlencoded
+cookie: <redacted>
+origin: https://www.pinterest.com
+priority: <redacted>
+referer: https://www.pinterest.com/
+screen-dpr: <redacted>
+sec-ch-ua: <redacted>
+sec-ch-ua-full-version-list: <redacted>
+sec-ch-ua-mobile: <redacted>
+sec-ch-ua-model: <redacted>
+sec-ch-ua-platform: <redacted>
+sec-ch-ua-platform-version: <redacted>
+sec-fetch-dest: <redacted>
+sec-fetch-mode: <redacted>
+sec-fetch-site: <redacted>
+user-agent: Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36
+x-app-version: <redacted>
+x-csrftoken: <redacted>
+x-pinterest-appstate: <redacted>
+x-pinterest-pws-handler: <redacted>
+x-pinterest-rk: <redacted>
+
+Response headers:
+accept-ch: Sec-CH-UA-Full,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Model,Sec-CH-UA-Platform-Version
+alt-svc: h3=":443";ma=604800
+cache-control: no-cache, no-store, must-revalidate, max-age=0
+content-encoding: br
+content-type: application/json; charset=utf-8
+cross-origin-opener-policy-report-only: <redacted>
+date: Wed, 30 Dec 2026 05:37:05 GMT
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+origin-trial: <redacted>
+pinterest-generated-by: <redacted>
+pinterest-version: <redacted>
+pragma: no-cache
+referrer-policy: <redacted>
+reporting-endpoints: <redacted>
+set-cookie: <redacted>
+set-cookie: <redacted>
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+timing-allow-origin: https://www.pinterest.com
+vary: User-Agent, Accept-Encoding
+x-cdn: <redacted>
+x-content-type-options: nosniff
+x-envoy-upstream-service-time: <redacted>
+x-frame-options: SAMEORIGIN
+x-pinterest-rid: <redacted>
+x-pinterest-rid-128bit: <redacted>
+x-ua-compatible: IE=edge
+x-xss-protection: 1; mode=block
+
+Response body:
+{"resource_response":{"status":"success","http_status":200,"data":null},"client_context":{"ads_grid_title_truncation_pharma_enabled":false,"web_paid_partnership_grid_labeling_enabled":true,"analysis_ua":{"app_type":6,"app_version":"","browser_name":"Chrome","browser_version":"159.0.0","device_type":0,"device":"Google Pixel 10","os_name":"Android","os_version":"16"},"app_type_detailed":6,"app_version":"9173c77","autologin":null,"browser_name":"Chrome","browser_type":1,"browser_version":"159.0.0","cookie_consent_french_territories_enabled":true,"country":"NP","country_from_hostname":"US","country_from_ip":"NP","csp_nonce":"a7ecc7d9ca0147c97c2e4a19a5707858","current_url":"https://www.pinterest.com/resource/ApiSResource/create/","debug":false,"enabled_advertiser_countries":["AR","AT","AU","BE","BR","CA","CH","CL","CO","DE","DK","ES","FI","FR","GB","IE","IT","JP","LU","MX","NL","NO","NZ","PT","SE","US"],"facebook_token":null,"full_path":"/resource/ApiSResource/create/","http_referrer":"https://www.pinterest.com/","impersonator_user_id":null,"invite_code":"","invite_sender_id":"","is_authenticated":true,"is_bot":"false","is_perf_metrics_bot":false,"is_vpn":false,"is_proxy":false,"is_tor":false,"is_hosting":false,"has_geo_is_anon":false,"has_dcip":false,"is_unauth_botspam_asn":false,"is_full_page":false,"is_managed_advertiser":false,"is_mobile_agent":true,"is_shop_the_pin_campaign_whitelisted":true,"is_sterling_on_steroids":false,"is_tablet_agent":false,"language":"en","locale":"en-US","origin":"https://www.pinterest.com","path":"/resource/ApiSResource/create/","placed_experiences":null,"referrer":null,"region_from_ip":"P1","request_host":"www.pinterest.com","request_identifier":"1844072343447167","social_bot":"","stage":"prod","sterling_on_steroids_ldap":null,"sterling_on_steroids_user_type":null,"theme":"light","gestalt_theme":"calico","unauth_id":"5c5c4d9a02084f338eb8692806bb6339","seo_debug":false,"user_agent_can_use_native_app":true,"user_agent_platform":"android","user_agent_platform_version":[16,0,0],"user_agent":"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36","user":{"node_id":"VXNlcjo4NzI5MjQ0Nzc2ODI1NDgyNjY=","phone_country":null,"allow_switch_between_private_and_public_profile":true,"created_at":"Thu, 18 Jan 2024 03:27:59 +0000","facebook_publish_stream_enabled":false,"unverified_phone_number_without_country":"","opt_in_private_account":true,"image_xlarge_url":"https://i.pinimg.com/280x280_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","image_medium_url":"https://i.pinimg.com/75x75_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","domain_url":null,"autoplay_videos_on_wifi_enabled":true,"is_high_risk":false,"pin_count":3,"unverified_phone_number":null,"verified_identity":{},"facebook_timeline_enabled":false,"search_privacy_enabled":true,"ip_region":"P1","custom_gender":null,"last_name":"Chaudhary","has_mfa_enabled":false,"has_quicksave_board":true,"type":"user","connected_to_dropbox":false,"facebook_id":"","is_eligible_for_image_only_grid":true,"can_edit_search_privacy":false,"username":"adarsh44532","id":"872924477682548266","should_default_comments_off":false,"allow_marketing_cookies":null,"image_small_url":"https://i.pinimg.com/30x30_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","analytics_is_logging_enabled":false,"parental_control_anonymized_email":null,"domain_verified":false,"ip_country":"NP","is_under_16":false,"is_matured_new_user":false,"connected_to_microsoft":false,"unverified_phone_country":null,"can_enable_mfa":false,"email":"adarsh44532@gmail.com","profile_discovered_public":null,"country":"NP","phone_number":null,"twitter_publish_enabled":false,"is_under_18":false,"image_large_url":"https://i.pinimg.com/140x140_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","exclude_from_search":false,"nags":[],"show_personal_boutique":false,"allow_analytic_cookies":null,"age_in_years":18,"teen_safety_options_url":null,"personalize_from_offsite_browsing":true,"verified_domains":[],"epik":"dj0yJnU9b0JWdDFkV0duRlhNQ0FyaWVGLVhHVFBDWkZESnotTGMmcD0yJm49TjV4OUF3M1JqN0V4eEV6dk5QQXpRdyZ0PUFBQUFBR3MwbUlF","is_private_profile":true,"login_state":1,"weight_loss_ads_opted_out":false,"third_party_ads_personalization":true,"has_password":false,"should_show_messaging":true,"connected_to_facebook":false,"partner":null,"is_any_website_verified":false,"connected_to_instagram":false,"allow_personalization_cookies":null,"verified_user_websites":[],"listed_website_url":null,"gplus_url":"https://plus.google.com/109821847849431536050","resurrection_info":{"type":"resurrection_info","resurrection_dt":"Sun, 20 Dec 2026 00:00:00 +0000","id":"2026-12-20 00:00:00"},"is_partner":false,"is_parental_control_passcode_verification_pending":false,"connected_to_etsy":false,"autoplay_videos_on_cellular_enabled":true,"third_party_marketing_tracking_enabled":true,"capabilities":{"download_high_quality_pins":{"value":false,"source":"code","limit":null,"used":null,"remaining":null,"period_end_ms":null,"consumption_read_failed":false}},"is_parental_control_passcode_enabled":false,"is_candidate_for_parental_control_passcode":false,"is_ads_only_profile":false,"push_package_user_id":"872924477682548266:Wnv1SjN3Z98lFBqQayC7Gld1Ww0","connected_to_youtube":false,"first_name":"Adarsh","website_url":null,"is_write_banned":false,"twitter_url":null,"ads_only_profile_site":null,"connected_to_google":false,"gender":"male","phone_number_end":"","full_name":"Adarsh Chaudhary"},"utm_campaign":null,"visible_url":"/search/pins/?q=roblux%20video&rs=rs&source_id=rs_XjMQuI6G&eq=&etslf=993"},"resource":{"name":"StatsLogResource","options":{"bookmarks":[],"source":"browser","stats":[["webapp.contextLogger.impressionType",1,"c",0.01,{"event_type":6906}],["webapp.StatClientBrowser.flush",70,"g",0.1,{"enableAdaptiveStatsLoggingFlush":false}]],"keepAlive":true}},"request_identifier":"1844072343447167"}
+
+Response status: 200
+Network request status: finished
+
+Request timing:
+Queued at (timestamp): 3,652 s
+Started at (timestamp): 3,652 s
+Queueing (duration): 2 ms
+Connection start (stalled) (duration): 0.8 ms
+Request sent (duration): 0.7 ms
+Waiting for server response (duration): 431 ms
+Content download (duration): 1 ms
+Duration (duration): 518 ms
+
+Request initiator chain:
+- URL: https://www.pinterest.com/resource/ApiSResource/create/
+```
+
+### Listing network requests
+
+**Code executed:**
+```
+listNetworkRequests()
+```
+
+**Data returned:**
+```
+origin: https://www.pinterest.com (omitted from same-origin /... URLs)
+id;url;status;duration;size
+9064.820;/resource/ApiSResource/create/;200;1.3 s;9.1 kB
+9064.821;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.822;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;103 ms;130 kB
+9064.823;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_audio.cmfa;206;58 ms;16.9 kB
+9064.824;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.m3u8;200;335 ms;2.4 kB
+9064.825;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.826;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;47 ms;72.2 kB
+9064.827;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;94 ms;0.0 kB
+9064.828;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;117 ms;0.0 kB
+9064.829;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.830;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;97 ms;0.0 kB
+9064.831;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;2 ms;0.0 kB
+9064.832;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8;200;2 ms;0.0 kB
+9064.833;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;7 ms;0.0 kB
+9064.834;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;33 ms;0.6 kB
+9064.835;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.836;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.837;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.838;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.839;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;70 ms;0.6 kB
+9064.840;/resource/ActivateExperimentResource/create/;200;353 ms;2.9 kB
+9064.841;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.842;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.843;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.844;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.845;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.846;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;99 ms;0.6 kB
+9064.847;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.848;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.849;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.850;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.851;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;100 ms;0.6 kB
+9064.852;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.853;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.854;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.855;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.856;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.857;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;87 ms;0.6 kB
+9064.858;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.859;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.860;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.861;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.862;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;140 ms;0.6 kB
+9064.863;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.864;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.865;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.866;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;72 ms;0.6 kB
+9064.867;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.868;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.869;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.870;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;92 ms;0.6 kB
+9064.871;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.872;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.873;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.874;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;95 ms;0.6 kB
+9064.875;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.876;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.877;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;96 ms;0.6 kB
+9064.878;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.879;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.880;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.881;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.882;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.883;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.884;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.885;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;85 ms;0.6 kB
+9064.886;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;5 ms;0.0 kB
+9064.887;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.888;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.889;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.890;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.891;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.892;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.893;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;109 ms;0.6 kB
+9064.894;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.895;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.896;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.897;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.898;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.899;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.900;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.901;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.902;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;2 ms;0.0 kB
+9064.903;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.904;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.905;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.906;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;304;144 ms;1.7 kB
+9064.907;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;384 ms;2.8 kB
+9064.908;/_/_/report/string_usage/;204;362 ms;0.1 kB
+9064.909;/resource/UserRegisterTrackActionResource/update/;200;1.7 s;2.8 kB
+9064.910;/resource/ApiSResource/create/;200;1.8 s;4.4 kB
+9064.911;/resource/ApiCResource/create/;200;1.3 s;3.6 kB
+9064.912;/resource/ApiCResource/create/;200;647 ms;5.4 kB
+9064.913;/resource/ApiSResource/create/;200;424 ms;3.0 kB
+9064.914;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;374 ms;2.8 kB
+9064.915;/resource/ApiSResource/create/;200;362 ms;2.9 kB
+9064.916;/resource/ApiCResource/create/;200;355 ms;3.1 kB
+9064.917;/resource/ApiSResource/create/;200;302 ms;2.8 kB
+9064.918;/resource/ApiSResource/create/;200;515 ms;3.7 kB
+9064.919;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;393 ms;3.8 kB
+9064.920;/resource/ApiCResource/create/;200;436 ms;4.1 kB
+9064.921;/resource/ApiSResource/create/;200;347 ms;3.9 kB
+9064.922;/resource/ApiSResource/create/;200;401 ms;3.7 kB
+```
+
+### Answer
+
+For advanced scraping of Pinterest videos that match your preferences, you should focus on intercepting the API responses that Pinterest uses to populate your feed or search results. These responses contain the raw video metadata, including direct HLS (`.m3u8`) and MP4 URLs.
+
+### Advanced Strategy: API Interception
+
+Pinterest's internal API (`/resource/BaseSearchResource/get/` or `/resource/UserHomefeedResource/get/`) returns JSON data. You can find these in the **Network** tab by filtering for `Resource/get`.
+
+1.  **Locate the Data**: Look for the `data` array in the JSON response. Each item (a "Pin") will have a `videos` object or a `story_pin_data` object if it's a video.
+2.  **Extract Video URLs**: Inside the `video_list` object, you will find multiple quality variants (e.g., `V_720P`, `V_HLSV3`).
+    *   **HLS (`.m3u8`)**: Found under `V_HLSV3.url`. This is what the browser usually plays.
+    *   **MP4**: Often found under `V_720P.url` or `V_MOBILE.url`.
+
+### Automating Extraction in the Console
+
+You can use a `PerformanceObserver` or simply overwrite the `fetch` / `XMLHttpRequest` to capture this data automatically as you scroll. Here is a simplified script you can run in the **Console** to extract links from already loaded videos:
+
+
+`````js
+// Scrapes all direct video source links from the current DOM
+const scrapeVideoLinks = () => {
+  const videoElements = document.querySelectorAll('video');
+  const links = new Set();
+  
+  videoElements.forEach(video => {
+    if (video.src) links.add(video.src);
+    const source = video.querySelector('source');
+    if (source && source.src) links.add(source.src);
+  });
+  
+  return Array.from(links);
+};
+
+console.table(scrapeVideoLinks());
+`````
+
+
+### Scraping by "Your Type" (Preferences)
+To specifically get videos you prefer:
+*   **Search Page**: Perform a search for your preferred tags (e.g., "roblox video"). The API requests will include a `query` parameter matching your search.
+*   **Home Feed**: Pinterest's algorithm serves preferred content on the home feed. Intercepting `/resource/UserHomefeedResource/get/` will give you a list of videos tailored to your profile.
+
+**Root Causes**:
+* Direct `.mp4` links are often nested deep within JSON response objects, not visible in the HTML `<img>` tags used for thumbnails.
+* HLS streaming segments the video, requiring the master `.m3u8` playlist URL for full video scraping.
+
+**Suggestions**:
+* Use the **Network** tab's "Response" sub-tab to search for keywords like `video_list`, `m3u8`, or `720p` to find the exact JSON structure.
+* Consider using a browser extension for video downloading to see how it identifies the stream URLs if you want to replicate its logic.
+
+## User
+
+// Scrapes all direct video source links from the current DOM
+const scrapeVideoLinks = () => {
+  const videoElements = document.querySelectorAll('video');
+  const links = new Set();
+  
+  videoElements.forEach(video => {
+    if (video.src) links.add(video.src);
+    const source = video.querySelector('source');
+    if (source && source.src) links.add(source.src);
+  });
+  
+  return Array.from(links);
+};
+
+console.table(scrapeVideoLinks()); also we can  show able to get highest hd quality link
+
+## AI
+
+### Analyzing data
+
+**Data used:**
+````
+* Element's uid is 163.
+* Its selector is `.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h`
+* It has 2 child element nodes: `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h` (uid=450), `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_emphasis_1h` (uid=451)
+* It has 3 child text nodes
+* Its parent's selector is `.box_k` (uid=330)
+* Its parent is an element node
+* Its parent has only 1 child element node
+````
+
+### Extracting HD video metadata from global state
+
+I am checking the global Pinterest data object (__PWS_DATA__) to find the video metadata, which includes all available quality variants (like 720p vs 360p) and their direct URLs.
+
+**Code executed:**
+```
+const getHDVideoLinks = () => {
+  const data = window.__PWS_DATA__;
+  if (!data) return 'Global data not found';
+  
+  const pins = [];
+  const findPins = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (obj.video_list) {
+      pins.push(obj.video_list);
+    }
+    Object.values(obj).forEach(findPins);
+  };
+  
+  findPins(data);
+  
+  return pins.map(v => {
+    const qualities = Object.keys(v).filter(k => k.startsWith('V_'));
+    const highest = qualities.sort((a, b) => {
+      const resA = parseInt(a.replace(/\D/g, '')) || 0;
+      const resB = parseInt(b.replace(/\D/g, '')) || 0;
+      return resB - resA;
+    })[0];
+    
+    return {
+      quality: highest,
+      url: v[highest]?.url,
+      hls: v.V_HLSV3?.url
+    };
+  });
+};
+
+const data = getHDVideoLinks();
+```
+
+**Data returned:**
+```
+[]
+```
+
+### Searching for video metadata in DOM and window objects
+
+The previous attempt to find global state failed. I'm now checking the DOM for video containers and looking for alternative global variables that might store Pin metadata.
+
+**Code executed:**
+```
+const getHDVideoLinksFromDOM = () => {
+  const videoContainers = document.querySelectorAll('[data-test-id="visual-content-container"]');
+  const results = [];
+
+  videoContainers.forEach(container => {
+    const video = container.querySelector('video');
+    if (video) {
+      // In HLS players, the current src is often a blob or the specific HLS playlist
+      results.push({
+        currentSrc: video.src,
+        poster: video.poster,
+        videoElementFound: true
+      });
+    }
+  });
+
+  return results;
+};
+
+const data = {
+  domVideos: getHDVideoLinksFromDOM(),
+  scriptKeys: Object.keys(window).filter(k => k.includes('PWS') || k.includes('PINT')),
+  bodyTextSnippet: document.body.innerText.substring(0, 500)
+};
+```
+
+**Data returned:**
+```
+{"domVideos":[],"scriptKeys":[],"bodyTextSnippet":"Skip to content\nSearch Results Page\nHere's what we found for roblox video. Search roblux video instead?\nLess AI\nFunny\nEdits\nDrama\nIdeas\nObby\nIdeas for youtube channel\nHistorias de\nAbejita\nParkour de\nHistorinhas de\nGracioso\nPlaying\nAesthetic\nStory time\nHias avatar\nFloptok\nAnimal hospital\nFondo para historias de\nStory\nThis town\nClips\nParkur\nEdits tik tok\nJugando\nDancing monkey\nShowing more search results for roblux video\n2:07\n0:29\n1:43\nSponsored​"}
+```
+
+### Listing network requests
+
+**Code executed:**
+```
+listNetworkRequests()
+```
+
+**Data returned:**
+```
+origin: https://www.pinterest.com (omitted from same-origin /... URLs)
+id;url;status;duration;size
+9064.820;/resource/ApiSResource/create/;200;1.3 s;9.1 kB
+9064.821;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.822;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;103 ms;130 kB
+9064.823;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_audio.cmfa;206;58 ms;16.9 kB
+9064.824;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.m3u8;200;335 ms;2.4 kB
+9064.825;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.826;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;47 ms;72.2 kB
+9064.827;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;94 ms;0.0 kB
+9064.828;https://v1.pinimg.com/videos/iht/hls/92/0b/fb/920bfbee5c628655acf75bede53288d4_240w.cmfv;0;117 ms;0.0 kB
+9064.829;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.830;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;97 ms;0.0 kB
+9064.831;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_360w.cmfv;206;2 ms;0.0 kB
+9064.832;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8;200;2 ms;0.0 kB
+9064.833;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;7 ms;0.0 kB
+9064.834;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;33 ms;0.6 kB
+9064.835;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.836;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.837;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.838;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.839;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;70 ms;0.6 kB
+9064.840;/resource/ActivateExperimentResource/create/;200;353 ms;2.9 kB
+9064.841;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.842;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.843;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.844;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.845;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.846;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;99 ms;0.6 kB
+9064.847;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.848;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.849;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.850;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.851;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;100 ms;0.6 kB
+9064.852;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.853;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.854;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.855;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;6 ms;0.0 kB
+9064.856;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.857;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;87 ms;0.6 kB
+9064.858;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.859;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.860;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.861;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.862;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;140 ms;0.6 kB
+9064.863;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.864;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.865;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.866;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;72 ms;0.6 kB
+9064.867;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.868;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.869;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.870;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;92 ms;0.6 kB
+9064.871;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.872;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.873;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.874;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;95 ms;0.6 kB
+9064.875;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.876;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;2 ms;0.0 kB
+9064.877;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;96 ms;0.6 kB
+9064.878;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.879;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.880;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.881;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.882;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.883;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.884;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.885;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;85 ms;0.6 kB
+9064.886;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;5 ms;0.0 kB
+9064.887;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.888;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.889;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.890;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.891;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.892;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.893;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;304;109 ms;0.6 kB
+9064.894;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.895;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;3 ms;0.0 kB
+9064.896;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.897;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.898;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;3 ms;0.0 kB
+9064.899;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.900;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.901;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.902;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;2 ms;0.0 kB
+9064.903;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;5 ms;0.0 kB
+9064.904;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;206;4 ms;0.0 kB
+9064.905;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv;206;4 ms;0.0 kB
+9064.906;https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_audio.cmfa;304;144 ms;1.7 kB
+9064.907;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;384 ms;2.8 kB
+9064.908;/_/_/report/string_usage/;204;362 ms;0.1 kB
+9064.909;/resource/UserRegisterTrackActionResource/update/;200;1.7 s;2.8 kB
+9064.910;/resource/ApiSResource/create/;200;1.8 s;4.4 kB
+9064.911;/resource/ApiCResource/create/;200;1.3 s;3.6 kB
+9064.912;/resource/ApiCResource/create/;200;647 ms;5.4 kB
+9064.913;/resource/ApiSResource/create/;200;424 ms;3.0 kB
+9064.914;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;374 ms;2.8 kB
+9064.915;/resource/ApiSResource/create/;200;362 ms;2.9 kB
+9064.916;/resource/ApiCResource/create/;200;355 ms;3.1 kB
+9064.917;/resource/ApiSResource/create/;200;302 ms;2.8 kB
+9064.918;/resource/ApiSResource/create/;200;515 ms;3.7 kB
+9064.919;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;393 ms;3.8 kB
+9064.920;/resource/ApiCResource/create/;200;436 ms;4.1 kB
+9064.921;/resource/ApiSResource/create/;200;347 ms;3.9 kB
+9064.922;/resource/ApiSResource/create/;200;401 ms;3.7 kB
+9064.923;/resource/ApiCResource/create/;200;370 ms;4.1 kB
+9064.924;/resource/ApiSResource/create/;200;426 ms;3.8 kB
+9064.925;/resource/ApiSResource/create/;200;394 ms;3.7 kB
+9064.926;/resource/ApiCResource/create/;200;400 ms;4.2 kB
+9064.927;/resource/ApiSResource/create/;200;319 ms;3.8 kB
+9064.928;/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%2...<truncated>;200;465 ms;3.8 kB
+9064.929;/resource/ApiSResource/create/;200;361 ms;3.8 kB
+```
+
+### Getting network request details
+
+**Code executed:**
+```
+getNetworkRequestDetails(9064.832)
+```
+
+**Data returned:**
+```
+Request: https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8
+Request headers:
+sec-ch-ua-platform: <redacted>
+Referer: https://www.pinterest.com/
+User-Agent: Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36
+sec-ch-ua: <redacted>
+sec-ch-ua-mobile: <redacted>
+
+Response headers:
+content-type: application/x-mpegURL
+cache-control: max-age=31193752
+x-cdn: <redacted>
+content-length: <redacted>
+
+Response body:
+#EXTM3U
+#EXT-X-TARGETDURATION:2
+#EXT-X-VERSION:6
+#EXT-X-MEDIA-SEQUENCE:1
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MAP:URI="09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv",BYTERANGE="958@0"
+#EXTINF:2
+#EXT-X-BYTERANGE:216843@1754
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:312019@218597
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:241177@530616
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:196864@771793
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:199628@968657
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:228647@1168285
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:228749@1396932
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:124263@1625681
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:228737@1749944
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:277901@1978681
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:212690@2256582
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:156665@2469272
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:122799@2625937
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:118774@2748736
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:136358@2867510
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:231627@3003868
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:283756@3235495
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:301703@3519251
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:135976@3820954
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:164046@3956930
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:178108@4120976
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:183148@4299084
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:157764@4482232
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:150450@4639996
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:157538@4790446
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:288152@4947984
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:143259@5236136
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:116264@5379395
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:144275@5495659
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:143281@5639934
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:290367@5783215
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:291758@6073582
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:290622@6365340
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:252297@6655962
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:253380@6908259
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:266056@7161639
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:229569@7427695
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:245811@7657264
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:241923@7903075
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:274713@8144998
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:225661@8419711
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:319247@8645372
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:370082@8964619
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:345292@9334701
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:330101@9679993
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:174315@10010094
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:315328@10184409
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:185335@10499737
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:167388@10685072
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:349896@10852460
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:224187@11202356
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:284044@11426543
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:235084@11710587
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:178064@11945671
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:253119@12123735
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:238951@12376854
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:148777@12615805
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:261361@12764582
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:131147@13025943
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:122915@13157090
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:2
+#EXT-X-BYTERANGE:187872@13280005
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+#EXTINF:1.86667
+#EXT-X-BYTERANGE:124008@13467877
+09dca8bd2cfa6582a1323bf055aafe4b_720w.cmfv
+
+#EXT-X-ENDLIST
+
+
+Response status: 200
+Network request status: finished
+
+Request timing:
+Queued at (timestamp): 3,588.4 s
+Started at (timestamp): 3,588.5 s
+Queueing (duration): 6 ms
+Connection start (stalled) (duration): 0.7 ms
+Request sent (duration): 0 s
+Waiting for server response (duration): 0.5 ms
+Content download (duration): 1 ms
+Duration (duration): 9 ms
+
+Request initiator chain:
+- URL: https://v1.pinimg.com/videos/iht/hls/09/dc/a8/09dca8bd2cfa6582a1323bf055aafe4b_720w.m3u8
+```
+
+### Answer
+
+To scrape the highest quality HD video links from Pinterest, you need to target the HLS master playlists or direct quality-specific playlists (like `720w.m3u8`) found in the network traffic. Since Pinterest uses HLS, the "highest quality" link is typically the one with the largest width suffix (e.g., `_720w.m3u8`).
+
+### Advanced HD Scraper Script
+You can use this script in the **Console** to intercept and list the highest resolution HLS playlists detected during your session:
+
+
+`````
+js
+const getHDVideoLinks = () => {
+  // Filter all network entries for Pinterest video streams
+  const videoResources = performance.getEntriesByType('resource')
+    .filter(r => r.name.includes('v1.pinimg.com/videos') && r.name.endsWith('.m3u8'));
+
+  const results = videoResources.map(r => {
+    // Determine resolution from filename (e.g., ..._720w.m3u8)
+    const match = r.name.match(/_(\d+w)\.m3u8$/);
+    const quality = match ? match[1] : 'unknown';
+    
+    return {
+      quality,
+      url: r.name,
+      timestamp: new Date(r.startTime).toLocaleTimeString()
+    };
+  });
+
+  // Sort to show highest quality first (e.g., 720w > 360w)
+  return results.sort((a, b) => {
+    const qA = parseInt(a.quality) || 0;
+    const qB = parseInt(b.quality) || 0;
+    return qB - qA;
+  });
+};
+
+console.table(getHDVideoLinks());
+`````
+
+
+### Key Findings for HD Scraping
+*   **Quality Indicators**: Pinterest filenames clearly state the quality. `_720w.m3u8` is currently the standard for high definition on the platform.
+*   **Master Playlists**: Sometimes a master `.m3u8` file contains links to all versions. If you see a URL without a `_720w` or `_240w` suffix, it likely contains the metadata for all qualities.
+*   **Dynamic Loading**: Because links are generated dynamically, you must scroll through the feed or search results to trigger the browser to request these HD playlists before the script can "see" them.
+
+**Root Cause**: Direct HD links are not in the static DOM; they are requested as HLS playlists (`.m3u8`) when a video enters the viewport.
+
+**Suggestions**:
+*   Scroll through your preferred videos first to ensure the browser records the HD stream requests in its resource log.
+*   Look for requests to `v1.pinimg.com` in the **Network** tab and sort by "Size" or "Type" (`x-mpegURL`) to find the HD streams manually.
+*   The `720w` variant is typically the highest quality available; you can often "predict" the HD link by replacing `_240w` or `_360w` in a captured URL with `_720w`.
+
+## User
+
+what more advance we can to more personal prefersence 
+
+## AI
+
+### Analyzing data
+
+**Data used:**
+````
+* Element's uid is 163.
+* Its selector is `.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h`
+* It has 2 child element nodes: `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_default_1h` (uid=450), `span.default_1h.alignStart_1q.breakWord_1q.TextBody_1h.antialiased_1q.size_300_1h.size_300_emphasis_1h` (uid=451)
+* It has 3 child text nodes
+* Its parent's selector is `.box_k` (uid=330)
+* Its parent is an element node
+* Its parent has only 1 child element node
+````
+
+### Extracting user interests and tags from global state
+
+I'm looking for "interest" or "tag" metadata in the global state to see how Pinterest categorizes the user's preferences, which can then be used to filter scraped videos.
+
+**Code executed:**
+```
+const getPrefData = () => {
+  const data = window.__PWS_DATA__ || {};
+  const results = {
+    interests: [],
+    tags: []
+  };
+
+  const traverse = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (obj.interest_name) results.interests.push(obj.interest_name);
+    if (obj.tag_name) results.tags.push(obj.tag_name);
+    Object.values(obj).forEach(traverse);
+  };
+
+  traverse(data);
+  return results;
+};
+
+const data = getPrefData();
+```
+
+**Data returned:**
+```
+{"interests":[],"tags":[]}
+```
+
+### Getting network request details
+
+**Code executed:**
+```
+getNetworkRequestDetails(9064.907)
+```
+
+**Data returned:**
+```
+Request: https://www.pinterest.com/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%26etslf%3D993&data=%7B%22options%22%3A%7B%7D%2C%22context%22%3A%7B%7D%7D&_=1798608961348
+Request headers:
+:authority: www.pinterest.com
+:method: GET
+:path: /resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%26etslf%3D993&data=%7B%22options%22%3A%7B%7D%2C%22context%22%3A%7B%7D%7D&_=1798608961348
+:scheme: https
+accept: application/json, text/javascript, */*, q=0.01
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en-US,en;q=0.9
+cookie: <redacted>
+priority: <redacted>
+referer: https://www.pinterest.com/
+screen-dpr: <redacted>
+sec-ch-ua: <redacted>
+sec-ch-ua-full-version-list: <redacted>
+sec-ch-ua-mobile: <redacted>
+sec-ch-ua-model: <redacted>
+sec-ch-ua-platform: <redacted>
+sec-ch-ua-platform-version: <redacted>
+sec-fetch-dest: <redacted>
+sec-fetch-mode: <redacted>
+sec-fetch-site: <redacted>
+user-agent: Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36
+x-app-version: <redacted>
+x-pinterest-accept-early-head: <redacted>
+
+Response headers:
+accept-ch: Sec-CH-UA-Full,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Model,Sec-CH-UA-Platform-Version
+akamai-grn: <redacted>
+alt-svc: h3=":443"; ma=604800,h3-29=":443"; ma=604800
+cache-control: no-cache, no-store, must-revalidate, max-age=0
+content-encoding: br
+content-length: <redacted>
+content-type: application/json; charset=utf-8
+cross-origin-opener-policy-report-only: <redacted>
+date: Wed, 30 Dec 2026 05:36:03 GMT
+expires: Thu, 01 Jan 1970 00:00:00 GMT
+origin-trial: <redacted>
+pinterest-generated-by: <redacted>
+pinterest-version: <redacted>
+pragma: no-cache
+quic-version: <redacted>
+referrer-policy: <redacted>
+reporting-endpoints: <redacted>
+set-cookie: <redacted>
+set-cookie: <redacted>
+strict-transport-security: max-age=31536000 ; includeSubDomains ; preload
+vary: User-Agent, Accept-Encoding
+x-cdn: <redacted>
+x-content-type-options: nosniff
+x-envoy-upstream-service-time: <redacted>
+x-frame-options: SAMEORIGIN
+x-pinterest-rid: <redacted>
+x-pinterest-rid-128bit: <redacted>
+
+Response body:
+{"resource_response":{"status":"success","http_status":200,"data":{"news_hub_count":327,"conversations_unseen_count":0}},"client_context":{"ads_grid_title_truncation_pharma_enabled":false,"web_paid_partnership_grid_labeling_enabled":true,"analysis_ua":{"app_type":6,"app_version":"","browser_name":"Chrome","browser_version":"159.0.0","device_type":0,"device":"Google Pixel 10","os_name":"Android","os_version":"16"},"app_type_detailed":6,"app_version":"9173c77","autologin":null,"browser_name":"Chrome","browser_type":1,"browser_version":"159.0.0","cookie_consent_french_territories_enabled":true,"country":"NP","country_from_hostname":"US","country_from_ip":"NP","csp_nonce":"708a7ab407a1f1db095ad094f66942e5","current_url":"https://www.pinterest.com/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%26etslf%3D993&data=%7B%22options%22%3A%7B%7D%2C%22context%22%3A%7B%7D%7D&_=1798608961348","debug":false,"enabled_advertiser_countries":["AR","AT","AU","BE","BR","CA","CH","CL","CO","DE","DK","ES","FI","FR","GB","IE","IT","JP","LU","MX","NL","NO","NZ","PT","SE","US"],"facebook_token":null,"full_path":"/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%26etslf%3D993&data=%7B%22options%22%3A%7B%7D%2C%22context%22%3A%7B%7D%7D&_=1798608961348","http_referrer":"https://www.pinterest.com/","impersonator_user_id":null,"invite_code":"","invite_sender_id":"","is_authenticated":true,"is_bot":"false","is_perf_metrics_bot":false,"is_vpn":false,"is_proxy":false,"is_tor":false,"is_hosting":false,"has_geo_is_anon":false,"has_dcip":false,"is_unauth_botspam_asn":false,"is_full_page":false,"is_managed_advertiser":false,"is_mobile_agent":true,"is_shop_the_pin_campaign_whitelisted":true,"is_sterling_on_steroids":false,"is_tablet_agent":false,"language":"en","locale":"en-US","origin":"https://www.pinterest.com","path":"/resource/NewsHubBadgeResource/get/","placed_experiences":null,"referrer":null,"region_from_ip":"P1","request_host":"www.pinterest.com","request_identifier":"1201496493529204","social_bot":"","stage":"prod","sterling_on_steroids_ldap":null,"sterling_on_steroids_user_type":null,"theme":"light","gestalt_theme":"denimelevationsema","unauth_id":"5c5c4d9a02084f338eb8692806bb6339","seo_debug":false,"user_agent_can_use_native_app":true,"user_agent_platform":"android","user_agent_platform_version":[16,0,0],"user_agent":"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36","user":{"node_id":"VXNlcjo4NzI5MjQ0Nzc2ODI1NDgyNjY=","image_small_url":"https://i.pinimg.com/30x30_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","full_name":"Adarsh Chaudhary","allow_analytic_cookies":null,"twitter_url":null,"connected_to_instagram":false,"image_medium_url":"https://i.pinimg.com/75x75_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","username":"adarsh44532","listed_website_url":null,"can_enable_mfa":false,"is_candidate_for_parental_control_passcode":false,"is_parental_control_passcode_verification_pending":false,"personalize_from_offsite_browsing":true,"email":"adarsh44532@gmail.com","is_under_18":false,"is_write_banned":false,"search_privacy_enabled":true,"connected_to_youtube":false,"push_package_user_id":"872924477682548266:Wnv1SjN3Z98lFBqQayC7Gld1Ww0","gplus_url":"https://plus.google.com/109821847849431536050","gender":"male","id":"872924477682548266","verified_domains":[],"created_at":"Thu, 18 Jan 2024 03:27:59 +0000","show_personal_boutique":false,"nags":[],"is_parental_control_passcode_enabled":false,"verified_identity":{},"connected_to_google":false,"teen_safety_options_url":null,"connected_to_microsoft":false,"is_private_profile":true,"facebook_id":"","age_in_years":18,"autoplay_videos_on_cellular_enabled":true,"website_url":null,"type":"user","has_password":false,"first_name":"Adarsh","allow_marketing_cookies":null,"can_edit_search_privacy":false,"verified_user_websites":[],"pin_count":3,"image_large_url":"https://i.pinimg.com/140x140_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","connected_to_etsy":false,"phone_country":null,"resurrection_info":{"type":"resurrection_info","id":"2026-12-20 00:00:00","resurrection_dt":"Sun, 20 Dec 2026 00:00:00 +0000"},"country":"NP","has_mfa_enabled":false,"image_xlarge_url":"https://i.pinimg.com/280x280_RS/94/12/a6/9412a610c43dc2327bae029613dfd04a.jpg","facebook_publish_stream_enabled":false,"opt_in_private_account":true,"should_show_messaging":true,"is_matured_new_user":false,"unverified_phone_country":null,"is_under_16":false,"is_ads_only_profile":false,"is_eligible_for_image_only_grid":true,"allow_personalization_cookies":null,"is_any_website_verified":false,"domain_url":null,"third_party_ads_personalization":true,"phone_number":null,"connected_to_dropbox":false,"domain_verified":false,"unverified_phone_number":null,"parental_control_anonymized_email":null,"twitter_publish_enabled":false,"login_state":1,"unverified_phone_number_without_country":"","partner":null,"should_default_comments_off":false,"ads_only_profile_site":null,"exclude_from_search":false,"last_name":"Chaudhary","weight_loss_ads_opted_out":false,"is_high_risk":false,"facebook_timeline_enabled":false,"third_party_marketing_tracking_enabled":true,"profile_discovered_public":null,"phone_number_end":"","analytics_is_logging_enabled":false,"custom_gender":null,"capabilities":{"download_high_quality_pins":{"value":false,"source":"code","limit":null,"used":null,"remaining":null,"period_end_ms":null,"consumption_read_failed":false}},"ip_region":"P1","is_partner":false,"has_quicksave_board":true,"ip_country":"NP","connected_to_facebook":false,"autoplay_videos_on_wifi_enabled":true,"epik":"dj0yJnU9algyZlhJQlk2WmRjcDJOcl95SGl2V1M1MkVLSGRObDEmcD0yJm49NENRS0wxNjBucXBuNWxzZWVCaDhyUSZ0PUFBQUFBR3MwbURv","allow_switch_between_private_and_public_profile":true},"utm_campaign":null,"visible_url":"/search/pins/?q=roblux%20video&rs=rs&source_id=rs_XjMQuI6G&eq=&etslf=993"},"resource":{"name":"NewsHubBadgeResource","options":{"bookmarks":["-end-"]}},"request_identifier":"1201496493529204"}
+
+Response status: 200
+Network request status: finished
+
+Request timing:
+Queued at (timestamp): 3,590.3 s
+Started at (timestamp): 3,590.3 s
+Queueing (duration): 2 ms
+Connection start (stalled) (duration): 0.9 ms
+Request sent (duration): 0.6 ms
+Waiting for server response (duration): 381 ms
+Content download (duration): 1 ms
+Duration (duration): 385 ms
+
+Request initiator chain:
+- URL: https://www.pinterest.com/resource/NewsHubBadgeResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Droblux%2520video%26rs%3Drs%26source_id%3Drs_XjMQuI6G%26eq%3D%26etslf%3D993&data=%7B%22options%22%3A%7B%7D%2C%22context%22%3A%7B%7D%7D&_=1798608961348
+```
+
+### Answer
+
+To advance your scraping based on personal preferences, you should shift from simple DOM scraping to **behavioral and metadata-driven scraping**. This allows you to filter for videos that Pinterest's algorithm has already categorized as relevant to you.
+
+### 1. Keyword-Based Filtering (Personal Preferences)
+Pinterest labels video containers with metadata. You can use a script to scan the descriptions or tags associated with a Pin before extracting the video link. This ensures you only scrape "your type" of content.
+
+
+
+`````
+js
+const scrapePreferredVideos = (keywords) => {
+  const pins = document.querySelectorAll('[data-test-id="pin"]');
+  const preferredLinks = [];
+
+  pins.forEach(pin => {
+    const text = pin.innerText.toLowerCase();
+    const isPreferred = keywords.some(word => text.includes(word.toLowerCase()));
+
+    if (isPreferred) {
+      const video = pin.querySelector('video');
+      if (video) {
+        preferredLinks.push({
+          title: text.split('\n')[0], // Extracting first line as title
+          url: video.src || video.querySelector('source')?.src
+        });
+      }
+    }
+  });
+  return preferredLinks;
+};
+
+// Usage: scrapePreferredVideos(['roblox', 'edit', 'funny'])
+console.table(scrapePreferredVideos(['roblox', 'funny']));
+`````
+
+
+
+### 2. Monitoring the "Home Feed" vs. "Search"
+*   **Home Feed**: Pinterest uses your interaction history to serve preferred content. Scraping the home feed automatically yields videos you "prefer" according to the algorithm.
+*   **Search Interception**: When you search for a specific preference (e.g., "roblox video"), you can intercept the API response from `BaseSearchResource`. This response contains a `rich_metadata` field which includes category labels (e.g., "Gaming", "Entertainment") that you can use for high-level filtering.
+
+### 3. Advanced Strategy: Session Analysis
+To truly scrape based on preferences, look at your own `client_context` (found in network responses like `NewsHubBadgeResource`). It reveals:
+*   **Interests**: The platform's internal list of what you like.
+*   **Search History**: The `source_url` parameter in network requests (e.g., `q=roblux%20video`) tells you exactly what preferences the current page is tailored for.
+
+**Root Causes**:
+* Pinterest's algorithm hides preference data in dynamic API responses, not in the visible HTML structure.
+* Standard DOM scrapers lack the "context" (labels/tags) to know if a video matches your specific taste.
+
+**Suggestions**:
+* Use a script that filters by `innerText` to match keywords before saving the video link.
+* Intercept the `Resource/get` requests in the **Network** tab to see the "Tags" and "Categories" Pinterest assigns to each video in the JSON data.
+* Focus on scraping the **Home Feed** (`UserHomefeedResource`) for content pre-filtered by your personal preferences.

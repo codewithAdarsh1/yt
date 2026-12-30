@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "WorkspaceProfile": {
+      "title": "WorkspaceProfile",
+      "description": "User workspace preferences, branding, watermark configuration, and automation defaults.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "maxLength": 80 },
+        "publishingMode": { "type": "string", "enum": ["automatic", "manual"] },
+        "downloadQuality": { "type": "string", "enum": ["2160p", "1440p", "1080p"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "brandName", "publishingMode", "downloadQuality", "timezone", "updatedAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected social platform account metadata (tokens stay strictly server-side).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["youtube", "tiktok", "instagram", "facebook", "pinterest"] },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["connected", "disconnected", "expired"] },
+        "permissionsStatus": { "type": "string", "maxLength": 120 },
+        "draftOnlyFallback": { "type": "boolean" },
+        "lastSyncedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "accountName", "status", "updatedAt"]
+    },
+    "VideoAsset": {
+      "title": "VideoAsset",
+      "description": "Discovered or processed video ready for watermarking, AI metadata, and publishing.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "niche": { "type": "string", "maxLength": 60 },
+        "resolution": { "type": "string", "enum": ["2160p", "1440p", "1080p", "720p"] },
+        "requestedQuality": { "type": "string", "enum": ["2160p", "1440p", "1080p"] },
+        "downloadStatus": { "type": "string", "enum": ["queued", "downloading", "completed", "fallback", "failed"] },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "published"] },
+        "watermarkApplied": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "resolution", "requestedQuality", "downloadStatus", "approvalStatus", "updatedAt"]
+    },
+    "PublishJob": {
+      "title": "PublishJob",
+      "description": "Idempotent per-platform publishing job with retry and backoff tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoTitle": { "type": "string", "maxLength": 160 },
+        "platform": { "type": "string", "enum": ["youtube", "tiktok", "instagram", "facebook", "pinterest"] },
+        "mode": { "type": "string", "enum": ["direct", "draft", "manual"] },
+        "status": { "type": "string", "enum": ["awaiting_approval", "queued", "uploading", "retry_scheduled", "draft_saved", "published", "failed"] },
+        "attempts": { "type": "integer" },
+        "scheduledFor": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "idempotencyKey", "videoId", "platform", "mode", "status", "attempts", "updatedAt"]
+    },
+    "ScheduleConfig": {
+      "title": "ScheduleConfig",
+      "description": "Centralized smart publishing schedule rules and frequency caps.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videosPerDay": { "type": "integer" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "dailyLimit": { "type": "integer" },
+        "weeklyLimit": { "type": "integer" },
+        "duplicateGuard": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "videosPerDay", "timezone", "dailyLimit", "weeklyLimit", "duplicateGuard", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/WorkspaceProfile" },
+      "description": "Per-user workspace settings and cloud-synced defaults."
+    },
+    "/workspaces/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Per-user social account connection metadata."
+    },
+    "/workspaces/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoAsset" },
+      "description": "Per-user discovered and processed video assets."
+    },
+    "/workspaces/{userId}/queue/{jobId}": {
+      "schema": { "$ref": "#/entities/PublishJob" },
+      "description": "Per-user idempotent multi-platform publishing queue jobs."
+    },
+    "/workspaces/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleConfig" },
+      "description": "Per-user smart scheduling rules."
+    }
+  }
+}

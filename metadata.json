@@ -1,0 +1,6 @@
+{
+  "name": "SyncFlow Studio",
+  "description": "Multi-platform social media auto-publishing system with 4K video pipeline, AI platform metadata, smart scheduling, OAuth 2.0 account connections, cloud sync, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
